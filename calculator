@@ -1,0 +1,66 @@
+def add(x, y):
+    """Adds two numbers."""
+    return x + y
+
+def subtract(x, y):
+    """Subtracts one number from another."""
+    return x - y
+
+def multiply(x, y):
+    """Multiplies two numbers."""
+    return x * y
+
+def divide(x, y):
+    """Divides one number by another. Handles division by zero."""
+    if y == 0:
+        return "Error! Division by zero."
+    return x / y
+
+def calculator():
+    """Main function for the command-line calculator."""
+    print("Welcome to the Python Calculator!")
+    print("Enter 'exit' to quit the program.")
+
+    while True:
+        try:
+            # Take user input for the operation
+            print("\nSelect an operation:")
+            print("1. Add (+)")
+            print("2. Subtract (-)")
+            print("3. Multiply (*)")
+            print("4. Divide (/)")
+            print("Or type 'exit' to quit.")
+
+            choice = input("Enter choice (1/2/3/4/exit): ")
+
+            # Check if the user wants to exit
+            if choice.lower() == 'exit':
+                print("Thank you for using the calculator. Goodbye!")
+                break
+
+            # Validate the choice
+            if choice not in ('1', '2', '3', '4'):
+                print("Invalid input. Please enter a valid operation choice.")
+                continue
+
+            # Take input for numbers
+            num1 = float(input("Enter first number: "))
+            num2 = float(input("Enter second number: "))
+
+            if choice == '1':
+                print(f"{num1} + {num2} = {add(num1, num2)}")
+            elif choice == '2':
+                print(f"{num1} - {num2} = {subtract(num1, num2)}")
+            elif choice == '3':
+                print(f"{num1} * {num2} = {multiply(num1, num2)}")
+            elif choice == '4':
+                result = divide(num1, num2)
+                print(f"{num1} / {num2} = {result}")
+
+        except ValueError:
+            print("Invalid input. Please enter numbers.")
+        except Exception as e:
+            print(f"An error occurred: {e}")
+
+if __name__ == "__main__":
+    calculator()
